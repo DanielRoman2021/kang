@@ -1,0 +1,26 @@
+{
+  "festivals": [
+    {
+      "id": "nibiru-demo",
+      "name": "NIBIRU (demo)",
+      "center": { "lat": 44.4268, "lng": 26.1025 },
+      "radius_m": 600,
+      "map": {
+        "aspect": 1.15,
+        "areas": [
+          { "id": "teren", "kind": "ellipse", "x": 4, "y": 6, "w": 92, "h": 88, "color": "#17142F", "border": "#2E2A55" },
+          { "id": "scena-zona", "kind": "rect", "x": 22, "y": 8, "w": 56, "h": 24, "color": "#2A1B4D", "border": "#FF4FD8" },
+          { "id": "alee-1", "kind": "rect", "x": 47, "y": 32, "w": 6, "h": 56, "color": "#221E45", "border": null },
+          { "id": "alee-2", "kind": "rect", "x": 12, "y": 55, "w": 76, "h": 6, "color": "#221E45", "border": null }
+        ]
+      },
+      "zones": [
+        { "id": "scena", "name_ro": "Scena principală", "name_en": "Main stage", "icon": "musical-notes", "x": 50, "y": 20, "mission_ids": ["scena-foto"] },
+        { "id": "merch", "name_ro": "Zona de merch", "name_en": "Merch area", "icon": "shirt", "x": 22, "y": 48, "mission_ids": ["stand-merch"] },
+        { "id": "mancare", "name_ro": "Zona de mâncare", "name_en": "Food court", "icon": "fast-food", "x": 78, "y": 48, "mission_ids": ["stand-limonada"] },
+        { "id": "eco", "name_ro": "Punctul eco", "name_en": "Eco point", "icon": "leaf", "x": 25, "y": 76, "mission_ids": ["punct-reciclare"] },
+        { "id": "after", "name_ro": "Zona de after", "name_en": "Afterparty zone", "icon": "moon", "x": 75, "y": 78, "mission_ids": ["stand-after"] }
+      ]
+    }
+  ]
+}

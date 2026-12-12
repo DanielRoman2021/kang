@@ -1,0 +1,53 @@
+{
+  "note": "FORMA PROVIZORIE (Claude, 12 dec.). Vlad o inlocuieste cu forma finala: se schimba doar fisierul asta, nu codul. Coordonate: x spre dreapta, y in jos, in unitati libere. 'points' = punctele cu nume. 'kangaroo' = liniile trase in prima etapa (lista de trasee, fiecare traseu e o lista de nume). 'owl' = liniile adaugate in a doua etapa. 'kangaroo_only' = linii din prima etapa care palesc in a doua (optional). 'eyes' = ochii, aprinsi ultimii; nu sunt puncte de aprins. 'decoys' = cate puncte de umplutura se adauga in jur, ca forma sa nu se ghiceasca inainte.",
+  "size_m": 7000,
+  "decoys": 24,
+  "threshold_percent": 80,
+  "timeline_s": { "countdown": 10, "kangaroo": 5, "hold": 6, "owl": 4, "eyes_after": 1.5 },
+  "points": {
+    "urL_varf": [35, 2], "urL_ext": [37, 19], "urL_int": [44, 16],
+    "urR_varf": [65, 2], "urR_ext": [63, 19], "urR_int": [56, 16],
+    "crestet": [50, 14],
+    "obrazL": [39, 29], "obrazR": [61, 29],
+    "botL": [45, 40], "botR": [55, 40], "nas": [50, 44],
+    "gatL": [43, 46], "gatR": [57, 46],
+    "umarL": [35, 53], "umarR": [65, 53],
+    "bratL1": [37, 64], "bratL2": [44, 70], "bratR1": [63, 64], "bratR2": [56, 70],
+    "corpL1": [29, 66], "corpL2": [23, 80], "soldL": [27, 92],
+    "corpR1": [71, 66], "corpR2": [77, 80], "soldR": [73, 92],
+    "talpaL1": [33, 100], "talpaL2": [46, 101], "talpaL3": [44, 93],
+    "talpaR1": [67, 100], "talpaR2": [54, 101], "talpaR3": [56, 93],
+    "burta": [50, 96],
+    "coada1": [85, 97], "coada2": [97, 104], "coada3": [83, 104],
+
+    "capL1": [23, 13], "capL2": [14, 30], "capL3": [13, 48], "capL4": [13, 66],
+    "capR1": [77, 13], "capR2": [86, 30], "capR3": [87, 48], "capR4": [87, 66],
+    "inelL_n": [29, 22], "inelL_ne": [35, 25], "inelL_se": [35, 37], "inelL_s": [29, 40],
+    "inelL_sv": [23, 37], "inelL_v": [20, 31], "inelL_nv": [23, 25],
+    "inelR_n": [71, 22], "inelR_nv": [65, 25], "inelR_sv": [65, 37], "inelR_s": [71, 40],
+    "inelR_se": [77, 37], "inelR_e": [80, 31], "inelR_ne": [77, 25],
+    "cioc": [50, 35],
+    "piept1": [43, 78], "piept2": [50, 83], "piept3": [57, 78],
+    "creanga": [3, 103]
+  },
+  "kangaroo": [
+    ["urL_ext", "urL_varf", "urL_int", "crestet", "urR_int", "urR_varf", "urR_ext"],
+    ["urL_ext", "obrazL", "botL", "nas", "botR", "obrazR", "urR_ext"],
+    ["botL", "gatL", "umarL", "corpL1", "corpL2", "soldL", "talpaL1", "talpaL2", "talpaL3", "burta",
+     "talpaR3", "talpaR2", "talpaR1", "soldR", "corpR2", "corpR1", "umarR", "gatR", "botR"],
+    ["umarL", "bratL1", "bratL2"],
+    ["umarR", "bratR1", "bratR2"],
+    ["soldR", "coada1", "coada2", "coada3", "talpaR1"]
+  ],
+  "owl": [
+    ["urL_varf", "capL1", "capL2", "capL3", "capL4", "corpL2"],
+    ["urR_varf", "capR1", "capR2", "capR3", "capR4", "corpR2"],
+    ["obrazL", "inelL_ne", "inelL_n", "inelL_nv", "inelL_v", "inelL_sv", "inelL_s", "inelL_se", "obrazL"],
+    ["obrazR", "inelR_nv", "inelR_n", "inelR_ne", "inelR_e", "inelR_se", "inelR_s", "inelR_sv", "obrazR"],
+    ["botL", "cioc", "botR"],
+    ["piept1", "piept2", "piept3"],
+    ["creanga", "talpaL1"]
+  ],
+  "kangaroo_only": [],
+  "eyes": [[29, 31], [71, 31]]
+}

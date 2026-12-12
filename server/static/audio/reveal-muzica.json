@@ -1,0 +1,12 @@
+{
+  "file": "reveal-muzica.mp3",
+  "bpm": 130,
+  "loop_start": 0.05,
+  "loop_end": 14.865,
+  "xfade": 0.045,
+  "lead_at": 18.56,
+  "drop_at": 22.24,
+  "build_gain": 2.2,
+  "drop_gain": 1.0,
+  "note": "Momentele din reveal-muzica.mp3, masurate pe fisier: pregatirea (doua fraze, 8 masuri) se reia in bucla intre loop_start si loop_end; lead_at e lovitura de dinaintea dropului (doua masuri inainte), drop_at e dropul. Daca se schimba fisierul, se masoara din nou."
+}

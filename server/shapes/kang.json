@@ -1,0 +1,189 @@
+{
+  "note": "FORMA REALA (12 dec.): punctele din shapes/sursa/puncte.png (tools/extract_points.py), cu corecturile lui Daniel de la 14:21 (p17, p18, p23, p24 scoase; p21 mutat pe pulpa; p35-p38 adaugate la capetele liniilor). Desenele se traseaza din 'traces' (shapes/kang-trasee.json, facut de tools/make_traces.py din desenele corectate de tools/make_overlays.py); la 15:00 p20 a fost mutat pe capatul liniei piciorului. x, y in 0..100 din patratul imaginii, y in jos. 'size_m' = latura patratului in metri, centrat pe centrul orasului. Fara umplutura (decoys 0). 'two_step': prima declansare aduce primele linii, fara numaratoare; a doua aduce bufnita, dupa 'final_countdown' secunde. Forma provizorie cu linii: kang-provizoriu.json (MISIUNI_CITY_SHAPE=kang-provizoriu).",
+  "size_m": 9000,
+  "decoys": 0,
+  "threshold_percent": 80,
+  "timeline_s": {
+    "countdown": 0,
+    "kangaroo": 5,
+    "hold": 6,
+    "final_countdown": 5,
+    "owl": 6,
+    "fade": 2,
+    "beam": 5,
+    "eyes_after": 1.5
+  },
+  "two_step": true,
+  "points": {
+    "p01": [
+      45.81,
+      10.18
+    ],
+    "p02": [
+      20.42,
+      14.34
+    ],
+    "p03": [
+      38.09,
+      15.98
+    ],
+    "p04": [
+      17.06,
+      17.13
+    ],
+    "p05": [
+      41.85,
+      19.61
+    ],
+    "p06": [
+      25.78,
+      23.54
+    ],
+    "p07": [
+      33.87,
+      26.38
+    ],
+    "p08": [
+      46.49,
+      28.47
+    ],
+    "p09": [
+      32.59,
+      30.77
+    ],
+    "p10": [
+      16.26,
+      33.7
+    ],
+    "p11": [
+      48.2,
+      35.35
+    ],
+    "p12": [
+      30.68,
+      36.43
+    ],
+    "p13": [
+      39.94,
+      43.45
+    ],
+    "p14": [
+      17.87,
+      43.74
+    ],
+    "p15": [
+      65.05,
+      48.97
+    ],
+    "p16": [
+      36.72,
+      52.17
+    ],
+    "p19": [
+      30.5,
+      59.93
+    ],
+    "p20": [
+      57.25,
+      69.5
+    ],
+    "p21": [
+      41.0,
+      61.5
+    ],
+    "p22": [
+      71.05,
+      63.27
+    ],
+    "p25": [
+      35.3,
+      70.13
+    ],
+    "p26": [
+      60.99,
+      72.89
+    ],
+    "p27": [
+      47.59,
+      80.47
+    ],
+    "p28": [
+      84.28,
+      82.84
+    ],
+    "p29": [
+      31.18,
+      83.2
+    ],
+    "p30": [
+      54.38,
+      84.06
+    ],
+    "p31": [
+      42.77,
+      84.38
+    ],
+    "p32": [
+      78.46,
+      84.58
+    ],
+    "p33": [
+      33.63,
+      85.86
+    ],
+    "p34": [
+      41.13,
+      86.95
+    ],
+    "p35": [
+      46.44,
+      55.31
+    ],
+    "p36": [
+      40.7,
+      67.4
+    ],
+    "p37": [
+      38.88,
+      77.25
+    ],
+    "p38": [
+      76.31,
+      77.38
+    ]
+  },
+  "places": {
+    "p19": "Fosta Bariera Spirii",
+    "p08": "Fosta Bariera Herăstrău",
+    "p07": "Muzeul Național al Țăranului Român",
+    "p03": "Casa Racovitză",
+    "p02": "Monumentul Topogeodezilor Militari",
+    "p34": "parc copii",
+    "p12": "Facultatea de Inginerie Chimică și Biotehnologii",
+    "p14": "Institutul de Biodinamica",
+    "p30": "Rondul de Trandafiri",
+    "p06": "Piața 1 Mai",
+    "p09": "Adunarea Creștină Doctor Felix",
+    "p05": "Piața Dorobanților",
+    "p15": "Biserica Ortodoxă Popa Soare",
+    "p22": "Oficiul Național al Registrului Comerțului, Ministerul Justiției",
+    "p28": "Piața Bobocică",
+    "p25": "Academia Tehnică Militară",
+    "p13": "Sediul FSPUB",
+    "p11": "Biserica Ortodoxă „Precupeții Noi”",
+    "p10": "Fosta Bariera Podu de Pământ",
+    "p27": "Memorialul Eroilor Neamului",
+    "p16": "Mihail Kogălniceanu",
+    "p04": "Parcul Sfânta Cristina",
+    "p26": "Timpuri Noi",
+    "p31": "Biserica Reformată București 2",
+    "p33": "Stadionul Electromagnetica",
+    "p38": "Biserica Târca-Vitan",
+    "p35": "Biserica \"Sfântul Dumitru-Poștă\"",
+    "p21": "Şcoala Poenărescu",
+    "p37": "Primăria Sectorului 5",
+    "p36": "Serviciul Stare Civilă Sector 4",
+    "p20": "Vertical Bucuresti"
+  },
+  "traces": "kang-trasee.json"
+}

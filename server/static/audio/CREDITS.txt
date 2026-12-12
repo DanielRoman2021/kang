@@ -1,0 +1,8 @@
+Circles - Josh Woodward
+https://www.joshwoodward.com/song/Circles
+Licenta: Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)
+Fisier nemodificat, descarcat la 12 dec. 2026 de la https://www.joshwoodward.com/mp3/JoshWoodward-Circles.mp3
+
+reveal-muzica.mp3: instrumental original pentru reveal-ul hartii, generat pe 12 dec. 2026 cu Google Lyria 3.5
+(Gemini API, tools/make_reveal_music.py). Descris doar prin gen si structura, fara nume de artisti sau piese.
+Fisierul poarta filigranul audio SynthID al Google.
