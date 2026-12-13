@@ -2,16 +2,18 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { KangarooAvatar } from '@/components/kangaroo';
+import { ServerPage } from '@/components/server-page';
 import { Body, Card, Row, Screen, Title } from '@/components/ui';
-import { C, R, S } from '@/constants/theme';
+import { C, R } from '@/constants/theme';
 import { FEED_FRIENDS, FEED_POSTS } from '@/lib/feed-demo';
 import { useSession } from '@/lib/session';
 
 const FRIENDS = new Map(FEED_FRIENDS.map((friend) => [friend.id, friend]));
 
-/** Feed demonstrativ: comentariile prietenilor și două postări anonime, cu locul clipului încă gol. */
+/** Feed demonstrativ: comentariile prietenilor și două postări anonime; unde există, și clipul făcut din comentariu. */
 export default function Feed() {
-  const { t, lang } = useSession();
+  const { t, lang, serverUrl } = useSession();
+  const clips = `${serverUrl.replace(/\/+$/, '')}/clip/demo-`;
 
   return (
     <Screen>
@@ -37,10 +39,12 @@ export default function Feed() {
               </View>
             </Row>
             <Text style={styles.comment}>{post.text[lang]}</Text>
-            <View style={styles.clip} accessible accessibilityLabel={t('feedEmptyClip')}>
-              <Ionicons name="play-circle-outline" size={34} color={C.muted} />
-              <Text style={styles.clipText}>{t('feedEmptyClip')}</Text>
-            </View>
+            {post.clip ? (
+              // clipul pornește fără sunet: sunt mai multe pe ecran
+              <View style={styles.clip}>
+                <ServerPage url={`${clips}${post.clip}?quiet=1`} />
+              </View>
+            ) : null}
           </Card>
         );
       })}
@@ -63,17 +67,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   comment: { color: C.text, fontSize: 16, lineHeight: 23 },
-  // locul clipului: deocamdată doar un chenar gol, fără video sau imagine
-  clip: {
-    height: 170,
-    borderRadius: R.md,
-    borderWidth: 1.5,
-    borderStyle: 'dashed',
-    borderColor: C.border,
-    backgroundColor: '#000',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: S.xs,
-  },
-  clipText: { color: C.muted, fontSize: 13 },
+  // clipul postării: 9:16, pe negru, fără derulare înăuntru
+  clip: { height: 420, borderRadius: R.md, overflow: 'hidden', backgroundColor: '#000' },
 });

@@ -122,10 +122,25 @@ def _mission_config(mission) -> dict:
     return cfg if isinstance(cfg, dict) else {}
 
 
+# Clipurile pregătite, ținute în repo: le folosesc misiunile demo de postare și feedul din aplicație.
+DEMO_CLIPS_DIR = Path(__file__).parent / "static" / "clips"
+DEMO_CLIP_PREFIX = "demo-"
+_DEMO_CLIP_NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,60}")
+
+
+def _demo_clip_url(name) -> str | None:
+    """Adresa unui clip pregătit, după numele fișierului fără extensie; None dacă nu există."""
+    name = str(name or "")
+    if not _DEMO_CLIP_NAME.fullmatch(name) or not (DEMO_CLIPS_DIR / f"{name}.mp4").is_file():
+        return None
+    return f"/static/clips/{name}.mp4"
+
+
 def _share_extra(conn, mission) -> dict | None:
     """Clipul și comentariul care au născut misiunea, ca fanul să le vadă înainte să posteze.
 
-    Misiunile demo n-au clip: au doar comentariul în `config`, iar spațiul clipului rămâne gol în aplicație.
+    Misiunile demo n-au rând în `clips`: au comentariul în `config` și, în `demo_clip`, numele unui clip
+    pregătit din `static/clips`. Fără el, spațiul clipului rămâne gol în aplicație.
     """
     cfg = _mission_config(mission)
     clip = conn.execute("SELECT id, path, comment_id FROM clips WHERE id = ?",
@@ -133,9 +148,10 @@ def _share_extra(conn, mission) -> dict | None:
     if clip is None:
         if not cfg.get("comment_text"):
             return None
+        demo_url = _demo_clip_url(cfg.get("demo_clip"))
         return {
-            "clip_id": None,
-            "clip_url": None,
+            "clip_id": f"{DEMO_CLIP_PREFIX}{cfg['demo_clip']}" if demo_url else None,
+            "clip_url": demo_url,
             "comment_text": cfg["comment_text"],
             "comment_author": cfg.get("comment_author", ""),
             "expires_at": mission["ends_at"],
@@ -1289,13 +1305,19 @@ def page_artist():
 
 
 @router.get("/clip/{clip_id}", response_class=HTMLResponse)
-def page_clip(clip_id: str):
-    """Clipul singur, pe fundal negru: ecranul misiunii îl ține într-un WebView de 9:16."""
+def page_clip(clip_id: str, quiet: int = 0):
+    """Clipul singur, pe fundal negru: ecranul misiunii îl ține într-un WebView de 9:16.
+    Cu `quiet=1` pornește fără sunet, pentru feed, unde sunt mai multe clipuri pe același ecran."""
+    if clip_id.startswith(DEMO_CLIP_PREFIX):  # clip pregătit, din repo: nu are rând în `clips`
+        demo_url = _demo_clip_url(clip_id[len(DEMO_CLIP_PREFIX):])
+        if demo_url is None:
+            raise HTTPException(status_code=404, detail="clip_not_found")
+        return clip_page(demo_url, quiet=bool(quiet))
     with connect() as conn:
         clip = conn.execute("SELECT path FROM clips WHERE id = ? AND approved = 1", (clip_id,)).fetchone()
     if clip is None:  # doar clipurile aprobate se văd în afara paginilor echipei
         raise HTTPException(status_code=404, detail="clip_not_found")
-    return clip_page(f"/media/clips/{clip['path']}")
+    return clip_page(f"/media/clips/{clip['path']}", quiet=bool(quiet))
 
 
 # ---------- Timp real ----------

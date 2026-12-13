@@ -4,8 +4,9 @@ import type { Lang } from './i18n';
 /**
  * Feed-ul demonstrativ: aceiași trei prieteni și aceleași postări pentru orice profil.
  * Pe lângă cele șapte postări ale prietenilor sunt două postări anonime, fără nicio
- * legătură către un prieten. Nu vine nimic de la server și nu se încarcă niciun clip —
- * doar comentariile și locul gol unde va apărea clipul.
+ * legătură către un prieten. Patru postări (două ale prietenilor și cele două anonime) au
+ * clipul făcut din comentariul lor: clipurile pregătite stau pe server, în `server/static/clips/`.
+ * Celelalte sunt doar text.
  */
 
 export type FeedFriend = {
@@ -19,6 +20,8 @@ export type FeedPost = {
   id: string;
   /** Prietenul care a scris; `null` înseamnă postare anonimă. */
   friendId: string | null;
+  /** Clipul făcut din comentariu: numele fișierului din `server/static/clips/`, fără extensie. */
+  clip?: string;
   /** Comentariul, în ambele limbi. */
   text: Record<Lang, string>;
   /** Cât de veche e postarea, ca text scurt. */
@@ -71,27 +74,30 @@ export const FEED_POSTS: FeedPost[] = [
   {
     id: 'ana-1',
     friendId: 'ana',
+    clip: '01-ana-scena-de-film',
     text: {
-      ro: 'Am ascultat „Circles” de trei ori pe drum spre festival. Parcă piesa știe exact încotro merg.',
-      en: 'I listened to “Circles” three times on the way to the festival. It’s like the song knows exactly where I’m going.',
+      ro: 'Când intră refrenul mă simt ca în scena aia de film cu supereroi în care totul zboară prin aer cu încetinitorul, iar el trece liniștit, cu căștile în urechi, și zâmbește',
+      en: 'When the chorus kicks in I feel like that superhero movie scene where everything flies through the air in slow motion, and he just walks by, headphones on, smiling',
     },
     when: { ro: 'acum 2 h', en: '2 h ago' },
   },
   {
     id: 'mihai-1',
     friendId: 'mihai',
+    clip: '02-mihai-autobuzul-336',
     text: {
-      ro: 'Am stat douăzeci de minute la coadă la standul de vinyluri, dar am plecat cu un disc și cu o poveste bună.',
-      en: 'I queued twenty minutes at the vinyl stand, but left with a record and a good story.',
+      ro: 'O ascultam în 336 când mă întorceam de la ea, cu ultimul autobuz. Ne-am despărțit, piesa a rămas',
+      en: 'I used to play it on the 336, riding the last bus back from her place. We broke up, the song stayed',
     },
     when: { ro: 'acum 4 h', en: '4 h ago' },
   },
   {
     id: 'anon-1',
     friendId: null,
+    clip: '03-ioana-tata-la-gara',
     text: {
-      ro: 'Sunt la festival, în mijlocul mulțimii, și totuși mă simt singur. „Circles” e singura care pare să știe asta fără să-i spun nimic.',
-      en: 'I’m at the festival, in the middle of the crowd, and still I feel alone. “Circles” is the only one that seems to know it without me saying a word.',
+      ro: 'O ascultam cu tata în mașină când mă ducea la gară duminica seara. Acum, de câte ori plouă, o caut singură',
+      en: 'I used to listen to it with dad in the car when he drove me to the station on Sunday evenings. Now, whenever it rains, I look for it on my own',
     },
     when: { ro: 'acum 3 h', en: '3 h ago' },
   },
@@ -134,9 +140,10 @@ export const FEED_POSTS: FeedPost[] = [
   {
     id: 'anon-2',
     friendId: null,
+    clip: '07-v-copilaria',
     text: {
-      ro: 'Toți mă întreabă dacă mă distrez. Zâmbesc și zic da. Nimeni nu întreabă ce e sub zâmbet. Doar muzica mai are răbdare cu mine.',
-      en: 'Everyone asks if I’m having fun. I smile and say yes. Nobody asks what’s under the smile. Only the music still has patience with me.',
+      ro: 'Îmi amintește de copilărie',
+      en: 'It reminds me of my childhood',
     },
     when: { ro: 'acum 45 min', en: '45 min ago' },
   },
