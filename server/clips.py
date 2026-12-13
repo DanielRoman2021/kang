@@ -174,6 +174,8 @@ def verify_share_clip(mission: dict, proof: dict, ctx: Context) -> dict:
     """
     cfg = _mission_config(mission)
     if cfg.get("demo") and not cfg.get("clip_id"):
+        if cfg.get("user_id") != ctx.user["id"]:  # misiunea e a unui singur cont, și în varianta demo
+            raise MissionError("not_your_clip", 403)
         if proof.get("confirm") is not True:
             raise MissionError("confirm_required", 400)
         return {"demo": True, "confirmed": True, "unverified": True}
